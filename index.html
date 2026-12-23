@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>brewwithjo — Beer, Wine, Mead &amp; Home Brewing Gear</title>
+  <meta name="description" content="Brew with Jo: curated home brewing equipment, fermentation kits, airlocks, carboys, and Lalvin EC-1118 yeast for crafting beer, wine, and mead at home." />
+  <link rel="icon" type="image/jpeg" href="assets/jo-avatar.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient grain & radial glow -->
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Brew with Jo Home">
+        <img src="assets/jo-avatar.jpg" alt="Brew with Jo emblem" class="brand-avatar" width="44" height="44" />
+        <span class="brand-text">
+          <span class="brand-name">Brew with <span class="gold">Jo</span></span>
+          <span class="brand-sub">BEER · WINE · MEAD</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="#gear">Brewing Gear</a>
+        <a href="#craft">What We Brew</a>
+        <a href="#calculator">ABV Calculator</a>
+        <a href="#about">About Jo</a>
+        <a href="#gear" class="btn btn-sm btn-gold nav-cta">Shop Jo's Kit</a>
+      </nav>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-container">
+        <div class="hero-banner-frame">
+          <img
+            src="assets/hero-banner.webp"
+            alt="Brew with Jo — Beer, Wine, Mead, and Home Brewing banner with Jo at a wooden barrel"
+            class="hero-banner-img"
+            width="1408"
+            height="768"
+          />
+          <div class="hero-banner-vignette" aria-hidden="true"></div>
+        </div>
+
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            BEER · WINE · MEAD · HOME BREWING
+          </div>
+          <h1>Craft Your Own Pour.<br /><span class="gold-gradient">Start With the Right Gear.</span></h1>
+          <p class="hero-lead">
+            Every great batch of beer, fruit wine, or honey mead starts with clean fermentation.
+            Here are the exact kits, carboys, airlocks, and yeast strains Jo recommends to get your home brewhouse bubbling.
+          </p>
+          <div class="hero-actions">
+            <a href="#gear" class="btn btn-gold">
+              Explore Recommended Gear
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#calculator" class="btn btn-outline">
+              Open ABV Calculator
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="meta-item">
+              <span class="meta-value">4</span>
+              <span class="meta-label">Essential Starter Picks</span>
+            </div>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-item">
+              <span class="meta-value">100%</span>
+              <span class="meta-label">Beginner-Tested Gear</span>
+            </div>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-item">
+              <span class="meta-value">India</span>
+              <span class="meta-label">Amazon.in &amp; BrewNation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Product Links / Gear Showcase -->
+    <section class="section gear-section" id="gear">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">JO'S BREWHOUSE ESSENTIALS</span>
+            <h2>Recommended Brewing Gear &amp; Yeast</h2>
+            <p class="section-desc">
+              Hand-picked fermentation equipment and reliable yeast so you can skip the guesswork and brew with confidence.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter brewing products">
+            <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Gear (4)</button>
+            <button class="filter-btn" data-filter="equipment" role="tab" aria-selected="false">Equipment</button>
+            <button class="filter-btn" data-filter="vessels" role="tab" aria-selected="false">Vessels</button>
+            <button class="filter-btn" data-filter="ingredients" role="tab" aria-selected="false">Yeast</button>
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid">
+          <!-- Product 1: Fermentation Kit -->
+          <article class="product-card" data-category="equipment" data-reveal>
+            <div class="product-visual">
+              <div class="product-badges">
+                <span class="badge badge-gold">Top Pick</span>
+                <span class="badge badge-store">Amazon.in</span>
+              </div>
+              <div class="product-illustration" aria-hidden="true">
+                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="28" y="34" width="64" height="68" rx="8" stroke="url(#gold1)" stroke-width="2.5"/>
+                  <path d="M24 34H96" stroke="url(#gold1)" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M34 26H86L90 34H30L34 26Z" stroke="url(#gold1)" stroke-width="2.2" stroke-linejoin="round"/>
+                  <path d="M60 12V26" stroke="url(#gold1)" stroke-width="2.5" stroke-linecap="round"/>
+                  <rect x="54" y="10" width="12" height="10" rx="3" stroke="url(#gold1)" stroke-width="2"/>
+                  <path d="M40 58C48 52 72 64 80 58" stroke="#f5b82e" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="48" cy="74" r="3" fill="#f5b82e" fill-opacity="0.6"/>
+                  <circle cx="64" cy="82" r="2.5" fill="#f5b82e" fill-opacity="0.45"/>
+                  <circle cx="72" cy="70" r="2" fill="#f5b82e" fill-opacity="0.5"/>
+                  <path d="M92 84H102V92H96" stroke="url(#gold1)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <defs>
+                    <linearGradient id="gold1" x1="24" y1="10" x2="102" y2="102" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#ffdf7d"/>
+                      <stop offset="1" stop-color="#c98512"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+            </div>
+            <div class="product-body">
+              <span class="product-category">Starter Equipment</span>
+              <h3>Fermentation Kit</h3>
+              <p class="product-desc">
+                Your all-in-one starting point for brewing beer, country wine, or traditional mead at home without hunting down separate pieces.
+              </p>
+              <ul class="product-specs">
+                <li>Ideal for first-time &amp; small-batch homebrewers</li>
+                <li>Food-grade setup built for clean primary fermentation</li>
+                <li>Quick setup for beer, wine &amp; mead recipes</li>
+              </ul>
+              <div class="product-actions">
+                <a href="https://amzn.in/d/0eM5aHkw" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-full">
+                  Buy on Amazon
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <button class="btn-icon copy-link-btn" data-url="https://amzn.in/d/0eM5aHkw" data-name="Fermentation Kit" title="Copy product link" aria-label="Copy Fermentation Kit link">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 2: Airlock -->
+          <article class="product-card" data-category="equipment" data-reveal>
+            <div class="product-visual">
+              <div class="product-badges">
+                <span class="badge badge-subtle">Must-Have</span>
+                <span class="badge badge-store">Amazon.in</span>
+              </div>
+              <div class="product-illustration" aria-hidden="true">
+                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M60 104V72" stroke="url(#gold2)" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M52 72H68L66 84H54L52 72Z" stroke="url(#gold2)" stroke-width="2.2" stroke-linejoin="round"/>
+                  <path d="M60 72C60 62 42 62 42 50C42 38 56 38 56 26V18" stroke="url(#gold2)" stroke-width="2.8" stroke-linecap="round"/>
+                  <path d="M60 72C60 62 78 62 78 50C78 38 64 38 64 26V18" stroke="url(#gold2)" stroke-width="2.8" stroke-linecap="round"/>
+                  <circle cx="44" cy="48" r="5" fill="#f5b82e" fill-opacity="0.28" stroke="#f5b82e" stroke-width="1.5"/>
+                  <circle cx="76" cy="48" r="5" fill="#f5b82e" fill-opacity="0.28" stroke="#f5b82e" stroke-width="1.5"/>
+                  <circle cx="60" cy="14" r="2.5" fill="#ffdf7d"/>
+                  <circle cx="67" cy="10" r="1.8" fill="#f5b82e" fill-opacity="0.6"/>
+                  <defs>
+                    <linearGradient id="gold2" x1="40" y1="12" x2="80" y2="104" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#ffdf7d"/>
+                      <stop offset="1" stop-color="#c98512"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+            </div>
+            <div class="product-body">
+              <span class="product-category">Fermentation Valve</span>
+              <h3>Airlock</h3>
+              <p class="product-desc">
+                Lets CO&#8322; bubble out smoothly during active fermentation while keeping wild yeast, oxygen, and fruit flies completely out.
+              </p>
+              <ul class="product-specs">
+                <li>One-way gas release prevents pressure buildup</li>
+                <li>Visual bubbling lets you monitor fermentation activity</li>
+                <li>Easy to sanitize and reuse batch after batch</li>
+              </ul>
+              <div class="product-actions">
+                <a href="https://amzn.in/d/0gxArI4C" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-full">
+                  Buy on Amazon
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <button class="btn-icon copy-link-btn" data-url="https://amzn.in/d/0gxArI4C" data-name="Airlock" title="Copy product link" aria-label="Copy Airlock link">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 3: Carboy Fermentation -->
+          <article class="product-card" data-category="vessels" data-reveal>
+            <div class="product-visual">
+              <div class="product-badges">
+                <span class="badge badge-subtle">Aging Vessel</span>
+                <span class="badge badge-store">Amazon.in</span>
+              </div>
+              <div class="product-illustration" aria-hidden="true">
+                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M52 18H68V32C68 38 86 44 86 64V94C86 100 81 104 75 104H45C39 104 34 100 34 94V64C34 44 52 38 52 32V18Z" stroke="url(#gold3)" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M49 18H71" stroke="url(#gold3)" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M36 68C48 63 72 73 84 68" stroke="#f5b82e" stroke-opacity="0.6" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M36 68V94C36 98.5 39.5 102 44 102H76C80.5 102 84 98.5 84 94V68" fill="#f5b82e" fill-opacity="0.1"/>
+                  <circle cx="54" cy="84" r="2.5" fill="#f5b82e" fill-opacity="0.55"/>
+                  <circle cx="67" cy="78" r="2" fill="#f5b82e" fill-opacity="0.5"/>
+                  <circle cx="61" cy="91" r="2" fill="#f5b82e" fill-opacity="0.4"/>
+                  <defs>
+                    <linearGradient id="gold3" x1="34" y1="18" x2="86" y2="104" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#ffdf7d"/>
+                      <stop offset="1" stop-color="#c98512"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+            </div>
+            <div class="product-body">
+              <span class="product-category">Fermentation Vessel</span>
+              <h3>Carboy Fermentation</h3>
+              <p class="product-desc">
+                Watch your brew clarify in real time. A dedicated carboy minimizes headspace during secondary fermentation and aging.
+              </p>
+              <ul class="product-specs">
+                <li>Great for wine, mead &amp; secondary beer conditioning</li>
+                <li>Narrow neck limits oxygen exposure while aging</li>
+                <li>Pairs directly with a standard stopper &amp; airlock</li>
+              </ul>
+              <div class="product-actions">
+                <a href="https://amzn.in/d/0gxArI4C" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-full">
+                  Buy on Amazon
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <button class="btn-icon copy-link-btn" data-url="https://amzn.in/d/0gxArI4C" data-name="Carboy Fermentation" title="Copy product link" aria-label="Copy Carboy Fermentation link">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 4: Lalvin EC-1118 Yeast -->
+          <article class="product-card" data-category="ingredients" data-reveal>
+            <div class="product-visual">
+              <div class="product-badges">
+                <span class="badge badge-wine">Jo's Go-To Strain</span>
+                <span class="badge badge-store">BrewNation.in</span>
+              </div>
+              <div class="product-illustration" aria-hidden="true">
+                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="28" y="20" width="64" height="80" rx="6" stroke="url(#gold4)" stroke-width="2.5"/>
+                  <path d="M28 32H92" stroke="url(#gold4)" stroke-width="2" stroke-dasharray="4 4"/>
+                  <path d="M28 88H92" stroke="url(#gold4)" stroke-width="2" stroke-dasharray="4 4"/>
+                  <circle cx="60" cy="56" r="14" stroke="url(#gold4)" stroke-width="2.2" fill="#f5b82e" fill-opacity="0.1"/>
+                  <text x="60" y="60" text-anchor="middle" fill="#ffdf7d" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">1118</text>
+                  <path d="M44 77H76" stroke="#f5b82e" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+                  <defs>
+                    <linearGradient id="gold4" x1="28" y1="20" x2="92" y2="100" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#ffdf7d"/>
+                      <stop offset="1" stop-color="#c98512"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+            </div>
+            <div class="product-body">
+              <span class="product-category">Wine, Cider &amp; Mead Yeast</span>
+              <h3>Lalvin EC-1118 Yeast</h3>
+              <p class="product-desc">
+                The legendary Champagne yeast strain — ultra-reliable, neutral flavor profile, and strong enough to ferment dry up to 18% ABV.
+              </p>
+              <ul class="product-specs">
+                <li>High alcohol tolerance (up to ~18% ABV)</li>
+                <li>Wide fermentation temp range (10&deg;C – 30&deg;C)</li>
+                <li>Clean, crisp finish for meads, ciders &amp; fruit wines</li>
+              </ul>
+              <div class="product-actions">
+                <a href="https://brewnation.in/products/ec-1118-lalvin" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-full">
+                  Buy on BrewNation
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <button class="btn-icon copy-link-btn" data-url="https://brewnation.in/products/ec-1118-lalvin" data-name="Lalvin EC-1118 Yeast" title="Copy product link" aria-label="Copy Lalvin EC-1118 Yeast link">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- What We Brew Pillars -->
+    <section class="section craft-section" id="craft">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-kicker">THREE PILLARS OF HOME BREWING</span>
+          <h2>What You Can Brew With This Setup</h2>
+          <p class="section-desc">
+            Whether you love hoppy ales, crisp homemade fruit wines, or golden honey mead, the same core fermentation kit powers them all.
+          </p>
+        </div>
+
+        <div class="craft-grid">
+          <div class="craft-card" data-reveal>
+            <div class="craft-icon" aria-hidden="true">🍺</div>
+            <h3>Craft Beer</h3>
+            <p>
+              From golden wheat beers to crisp pale ales. Master sanitization, temperature control, and clean carbonation right in your kitchen.
+            </p>
+            <div class="craft-meta">
+              <span>Timeline: 2 – 4 weeks</span>
+              <span>ABV: 4.5% – 7%</span>
+            </div>
+          </div>
+
+          <div class="craft-card" data-reveal>
+            <div class="craft-icon" aria-hidden="true">🍷</div>
+            <h3>Fruit &amp; Grape Wine</h3>
+            <p>
+              Turn fresh seasonal grapes, berries, or tropical fruits into clear, aromatic country wines using a carboy and Lalvin EC-1118 yeast.
+            </p>
+            <div class="craft-meta">
+              <span>Timeline: 4 – 8 weeks</span>
+              <span>ABV: 11% – 14%</span>
+            </div>
+          </div>
+
+          <div class="craft-card" data-reveal>
+            <div class="craft-icon" aria-hidden="true">🍯</div>
+            <h3>Artisanal Mead</h3>
+            <p>
+              Raw honey, pure water, and yeast — the world's oldest fermented drink. Experiment with spiced metheglins or fruit melomels.
+            </p>
+            <div class="craft-meta">
+              <span>Timeline: 6 – 12 weeks</span>
+              <span>ABV: 10% – 16%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive ABV Calculator -->
+    <section class="section calc-section" id="calculator">
+      <div class="container">
+        <div class="calc-card" data-reveal>
+          <div class="calc-info">
+            <span class="section-kicker">HOMEBREWER'S TOOLKIT</span>
+            <h2>Quick ABV Calculator</h2>
+            <p>
+              Plug in your hydrometer's Original Gravity (OG) and Final Gravity (FG) to estimate your batch's alcohol by volume and apparent attenuation.
+            </p>
+            <div class="preset-group">
+              <span class="preset-label">Try a preset:</span>
+              <button type="button" class="preset-chip" data-og="1.052" data-fg="1.012">Pale Ale</button>
+              <button type="button" class="preset-chip" data-og="1.090" data-fg="0.996">Dry Wine</button>
+              <button type="button" class="preset-chip" data-og="1.110" data-fg="1.005">Classic Mead</button>
+            </div>
+          </div>
+
+          <div class="calc-form-panel">
+            <div class="calc-inputs">
+              <div class="input-group">
+                <label for="og-input">Original Gravity (OG)</label>
+                <input type="number" id="og-input" value="1.090" step="0.001" min="1.000" max="1.200" />
+                <span class="input-hint">Before pitching yeast</span>
+              </div>
+              <div class="input-group">
+                <label for="fg-input">Final Gravity (FG)</label>
+                <input type="number" id="fg-input" value="1.000" step="0.001" min="0.980" max="1.150" />
+                <span class="input-hint">After fermentation finishes</span>
+              </div>
+            </div>
+
+            <div class="calc-results" aria-live="polite">
+              <div class="result-box primary-result">
+                <span class="result-label">Estimated ABV</span>
+                <span class="result-value" id="abv-output">11.81%</span>
+              </div>
+              <div class="result-box">
+                <span class="result-label">Attenuation</span>
+                <span class="result-value" id="attenuation-output">100%</span>
+              </div>
+              <div class="result-box">
+                <span class="result-label">Strength</span>
+                <span class="result-value" id="strength-output">Wine / Mead</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Jo Section -->
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-photo-wrap" data-reveal>
+          <img
+            src="assets/jo-tank.jpg"
+            alt="Jo smiling on top of a stainless steel brewery fermentation tank"
+            class="about-photo"
+            loading="lazy"
+          />
+          <div class="photo-caption">
+            <img src="assets/jo-avatar.jpg" alt="" class="caption-avatar" width="36" height="36" />
+            <div>
+              <strong>Jo</strong>
+              <span>Brewer &amp; Fermentation Enthusiast</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-content" data-reveal>
+          <span class="section-kicker">MEET THE BREWER</span>
+          <h2>From Big Stainless Tanks to Your Kitchen Counter</h2>
+          <p>
+            <strong>Brew with Jo</strong> is all about demystifying fermentation and making craft beer, homemade wine, and golden mead accessible to everyone. You don't need a commercial brewhouse to make something memorable — just clean gear, a dependable yeast strain, and a little patience.
+          </p>
+
+          <div class="checklist">
+            <h3>Your First Batch in 4 Simple Steps</h3>
+            <ol class="steps-list">
+              <li>
+                <span class="step-num">01</span>
+                <div>
+                  <strong>Sanitize Everything</strong>
+                  <p>Clean your <a href="https://amzn.in/d/0eM5aHkw" target="_blank" rel="noopener noreferrer">fermentation kit</a>, carboy, and tools thoroughly before starting.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">02</span>
+                <div>
+                  <strong>Prepare Must or Wort &amp; Pitch Yeast</strong>
+                  <p>Mix your honey, fruit juice, or malt base and pitch <a href="https://brewnation.in/products/ec-1118-lalvin" target="_blank" rel="noopener noreferrer">Lalvin EC-1118</a> for a strong, clean ferment.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">03</span>
+                <div>
+                  <strong>Seal With an Airlock</strong>
+                  <p>Fit your <a href="https://amzn.in/d/0gxArI4C" target="_blank" rel="noopener noreferrer">airlock</a> filled with sanitizer or clean water and let the yeast work its magic.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">04</span>
+                <div>
+                  <strong>Rack, Clarify &amp; Enjoy</strong>
+                  <p>Transfer to your <a href="https://amzn.in/d/0gxArI4C" target="_blank" rel="noopener noreferrer">carboy fermenter</a> to clear, bottle when gravity stabilizes, and pour a glass.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="brand">
+          <img src="assets/jo-avatar.jpg" alt="Brew with Jo logo" class="brand-avatar" width="44" height="44" />
+          <span class="brand-text">
+            <span class="brand-name">Brew with <span class="gold">Jo</span></span>
+            <span class="brand-sub">BEER · WINE · MEAD · HOME BREWING</span>
+          </span>
+        </a>
+        <p class="footer-note">
+          Curated home brewing gear and fermentation essentials. Product buttons open directly on Amazon.in and BrewNation.in.
+        </p>
+      </div>
+
+      <div class="footer-links-col">
+        <h4>Product Links</h4>
+        <ul>
+          <li><a href="https://amzn.in/d/0eM5aHkw" target="_blank" rel="noopener noreferrer">Fermentation Kit (Amazon)</a></li>
+          <li><a href="https://amzn.in/d/0gxArI4C" target="_blank" rel="noopener noreferrer">Airlock (Amazon)</a></li>
+          <li><a href="https://amzn.in/d/0gxArI4C" target="_blank" rel="noopener noreferrer">Carboy Fermentation (Amazon)</a></li>
+          <li><a href="https://brewnation.in/products/ec-1118-lalvin" target="_blank" rel="noopener noreferrer">Lalvin EC-1118 Yeast (BrewNation)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#gear">Brewing Gear</a></li>
+          <li><a href="#craft">What We Brew</a></li>
+          <li><a href="#calculator">ABV Calculator</a></li>
+          <li><a href="#about">About Jo</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year"></span> Brew with Jo. Brew responsibly &amp; follow local homebrewing laws.</p>
+    </div>
+  </footer>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
