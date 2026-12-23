@@ -17,8 +17,15 @@ if (navToggle && navLinks) {
 }
 
 // Visit & Product Click Tracking
+const BASE_VISITS = 1003;
 const VISIT_STORAGE_KEY = 'brewwithjo_local_visits';
 const CLICKS_STORAGE_KEY = 'brewwithjo_product_clicks';
+const PRODUCT_IDS = [
+  'fermentation-kit',
+  'airlock',
+  'carboy-fermentation',
+  'lalvin-ec-1118'
+];
 const visitCountEl = document.getElementById('visit-count');
 const totalClicksEl = document.getElementById('product-clicks-total');
 
@@ -51,6 +58,31 @@ function renderClickCounts(clicks) {
   }
 }
 
+async function syncProductClickCounts() {
+  const clicks = getStoredClicks();
+  renderClickCounts(clicks);
+
+  try {
+    const results = await Promise.all(
+      PRODUCT_IDS.map(async (id) => {
+        const res = await fetch(`https://api.counterapi.dev/v1/brewwithjo/click-${id}`);
+        if (!res.ok) return [id, clicks[id] || 0];
+        const data = await res.json();
+        return [id, typeof data.count === 'number' ? data.count : (clicks[id] || 0)];
+      })
+    );
+
+    const synced = {};
+    results.forEach(([id, count]) => {
+      synced[id] = Math.max(count, clicks[id] || 0);
+    });
+    saveStoredClicks(synced);
+    renderClickCounts(synced);
+  } catch {
+    // Keep local counts when offline
+  }
+}
+
 function recordProductInteraction(productId, productName) {
   const clicks = getStoredClicks();
   clicks[productId] = (clicks[productId] || 0) + 1;
@@ -65,31 +97,43 @@ function recordProductInteraction(productId, productName) {
     });
   }
 
-  // Increment global product click counter asynchronously
-  fetch('https://api.counterapi.dev/v1/brewwithjo/product-clicks/up').catch(() => {});
+  // Increment per-product live counter and sync returned count
+  fetch(`https://api.counterapi.dev/v1/brewwithjo/click-${productId}/up`)
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (data && typeof data.count === 'number') {
+        const latest = getStoredClicks();
+        latest[productId] = Math.max(data.count, latest[productId] || 0);
+        saveStoredClicks(latest);
+        renderClickCounts(latest);
+      }
+    })
+    .catch(() => {});
 }
 
 async function trackSiteVisit() {
-  // Always increment local fallback visit count
-  let localVisits = 1;
+  // Always track local fallback visit count starting from BASE_VISITS (1,003)
+  let localExtra = 0;
   try {
-    localVisits = parseInt(localStorage.getItem(VISIT_STORAGE_KEY) || '0', 10) + 1;
-    localStorage.setItem(VISIT_STORAGE_KEY, String(localVisits));
+    const prev = parseInt(localStorage.getItem(VISIT_STORAGE_KEY) || '0', 10);
+    localExtra = prev;
+    localStorage.setItem(VISIT_STORAGE_KEY, String(prev + 1));
   } catch {
     // Ignore storage errors
   }
 
   if (visitCountEl) {
-    visitCountEl.textContent = localVisits.toLocaleString();
+    visitCountEl.textContent = (BASE_VISITS + localExtra).toLocaleString();
   }
 
-  // Fetch global visit counter across all visitors
+  // Fetch global visit counter across all visitors and add to BASE_VISITS
   try {
-    const res = await fetch('https://api.counterapi.dev/v1/brewwithjo/visits/up');
+    const res = await fetch('https://api.counterapi.dev/v1/brewwithjo/visits-v2/up');
     if (res.ok) {
       const data = await res.json();
       if (typeof data.count === 'number' && visitCountEl) {
-        visitCountEl.textContent = data.count.toLocaleString();
+        const displayVisits = BASE_VISITS + Math.max(0, data.count - 1);
+        visitCountEl.textContent = displayVisits.toLocaleString();
       }
     }
   } catch {
@@ -97,7 +141,7 @@ async function trackSiteVisit() {
   }
 }
 
-renderClickCounts(getStoredClicks());
+syncProductClickCounts();
 trackSiteVisit();
 
 document.querySelectorAll('.track-product-link').forEach((link) => {
