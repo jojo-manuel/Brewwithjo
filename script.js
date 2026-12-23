@@ -16,6 +16,144 @@ if (navToggle && navLinks) {
   });
 }
 
+// Visit & Product Click Tracking
+const VISIT_STORAGE_KEY = 'brewwithjo_local_visits';
+const CLICKS_STORAGE_KEY = 'brewwithjo_product_clicks';
+const visitCountEl = document.getElementById('visit-count');
+const totalClicksEl = document.getElementById('product-clicks-total');
+
+function getStoredClicks() {
+  try {
+    return JSON.parse(localStorage.getItem(CLICKS_STORAGE_KEY) || '{}');
+  } catch {
+    return {};
+  }
+}
+
+function saveStoredClicks(clicks) {
+  try {
+    localStorage.setItem(CLICKS_STORAGE_KEY, JSON.stringify(clicks));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+function renderClickCounts(clicks) {
+  let total = 0;
+  document.querySelectorAll('[data-click-count]').forEach((badge) => {
+    const id = badge.dataset.clickCount;
+    const count = clicks[id] || 0;
+    total += count;
+    badge.textContent = `${count} ${count === 1 ? 'open' : 'opens'}`;
+  });
+  if (totalClicksEl) {
+    totalClicksEl.textContent = total.toLocaleString();
+  }
+}
+
+function recordProductInteraction(productId, productName) {
+  const clicks = getStoredClicks();
+  clicks[productId] = (clicks[productId] || 0) + 1;
+  saveStoredClicks(clicks);
+  renderClickCounts(clicks);
+
+  // Send custom event to Vercel Web Analytics when deployed
+  if (typeof window.va === 'function') {
+    window.va('event', {
+      name: 'product_click',
+      data: { productId, productName }
+    });
+  }
+
+  // Increment global product click counter asynchronously
+  fetch('https://api.counterapi.dev/v1/brewwithjo/product-clicks/up').catch(() => {});
+}
+
+async function trackSiteVisit() {
+  // Always increment local fallback visit count
+  let localVisits = 1;
+  try {
+    localVisits = parseInt(localStorage.getItem(VISIT_STORAGE_KEY) || '0', 10) + 1;
+    localStorage.setItem(VISIT_STORAGE_KEY, String(localVisits));
+  } catch {
+    // Ignore storage errors
+  }
+
+  if (visitCountEl) {
+    visitCountEl.textContent = localVisits.toLocaleString();
+  }
+
+  // Fetch global visit counter across all visitors
+  try {
+    const res = await fetch('https://api.counterapi.dev/v1/brewwithjo/visits/up');
+    if (res.ok) {
+      const data = await res.json();
+      if (typeof data.count === 'number' && visitCountEl) {
+        visitCountEl.textContent = data.count.toLocaleString();
+      }
+    }
+  } catch {
+    // Keep local visit count on offline/blocked network
+  }
+}
+
+renderClickCounts(getStoredClicks());
+trackSiteVisit();
+
+document.querySelectorAll('.track-product-link').forEach((link) => {
+  link.addEventListener('click', () => {
+    const productId = link.dataset.productId || 'unknown';
+    const productName = link.dataset.productName || 'Product';
+    recordProductInteraction(productId, productName);
+  });
+});
+
+// Expanded Iframe Modal Viewer
+const iframeModal = document.getElementById('iframe-modal');
+const modalIframe = document.getElementById('modal-iframe');
+const modalTitle = document.getElementById('modal-title');
+const modalUrl = document.getElementById('modal-url');
+const modalExternalLink = document.getElementById('modal-external-link');
+
+function openIframeModal(url, title, productId) {
+  if (!iframeModal || !modalIframe) return;
+  modalIframe.src = url;
+  if (modalTitle) modalTitle.textContent = title || 'Product Preview';
+  if (modalUrl) modalUrl.textContent = url;
+  if (modalExternalLink) modalExternalLink.href = url;
+  iframeModal.classList.add('open');
+  iframeModal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+
+  if (productId) {
+    recordProductInteraction(productId, title || productId);
+  }
+}
+
+function closeIframeModal() {
+  if (!iframeModal || !modalIframe) return;
+  iframeModal.classList.remove('open');
+  iframeModal.setAttribute('aria-hidden', 'true');
+  modalIframe.src = 'about:blank';
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('.expand-iframe-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    openIframeModal(btn.dataset.url, btn.dataset.title, btn.dataset.productId);
+  });
+});
+
+document.querySelectorAll('[data-close-modal]').forEach((el) => {
+  el.addEventListener('click', closeIframeModal);
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && iframeModal && iframeModal.classList.contains('open')) {
+    closeIframeModal();
+  }
+});
+
 // Product Category Filtering
 const filterButtons = document.querySelectorAll('.filter-btn');
 const productCards = document.querySelectorAll('.product-card');
@@ -86,7 +224,6 @@ function calculateABV() {
     return;
   }
 
-  // Standard homebrewing ABV formula
   const abv = (og - fg) * 131.25;
   const ogPoints = (og - 1) * 1000;
   const fgPoints = (fg - 1) * 1000;
