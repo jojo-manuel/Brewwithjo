@@ -34,7 +34,9 @@ jobs:
           test -f assets/hero-banner.webp
           test -f assets/jo-avatar.jpg
           test -f assets/jo-tank.jpg
+          test -f api/stats.js
           node --check script.js
+          node --check api/stats.js
 
   deploy-preview:
     name: Deploy Preview to Vercel

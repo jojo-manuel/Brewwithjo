@@ -2,5 +2,8 @@
   "name": "brewwithjo",
   "version": "1.0.0",
   "private": true,
-  "description": "brewwithjo — Beer, Wine, Mead & Home Brewing gear showcase"
+  "description": "brewwithjo — Beer, Wine, Mead & Home Brewing gear showcase",
+  "dependencies": {
+    "mongodb": "^6.12.0"
+  }
 }

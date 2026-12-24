@@ -19,3 +19,9 @@ Add these three secrets under **Settings → Secrets and variables → Actions**
 1. `VERCEL_TOKEN` — Vercel Personal Access Token
 2. `VERCEL_ORG_ID` — Found in `.vercel/project.json` after running `vercel link`
 3. `VERCEL_PROJECT_ID` — Found in `.vercel/project.json` after running `vercel link` (name the project `brewwithjo`)
+
+### Required Vercel Environment Variable (MongoDB Tracking)
+Add this environment variable in **Vercel Dashboard → `brewwithjo` → Settings → Environment Variables** (for Production & Preview):
+- `MONGODB_URI` — Your MongoDB Atlas connection string (see `.env.example`).
+
+The `/api/stats` serverless function stores site visits (starting from `1,003`) and per-product link opens in the `brewwithjo.stats` MongoDB collection.

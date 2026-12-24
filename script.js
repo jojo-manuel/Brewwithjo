@@ -16,16 +16,10 @@ if (navToggle && navLinks) {
   });
 }
 
-// Visit & Product Click Tracking
+// Visit & Product Click Tracking (MongoDB via /api/stats with local fallback)
 const BASE_VISITS = 1003;
 const VISIT_STORAGE_KEY = 'brewwithjo_local_visits';
 const CLICKS_STORAGE_KEY = 'brewwithjo_product_clicks';
-const PRODUCT_IDS = [
-  'fermentation-kit',
-  'airlock',
-  'carboy-fermentation',
-  'lalvin-ec-1118'
-];
 const visitCountEl = document.getElementById('visit-count');
 const totalClicksEl = document.getElementById('product-clicks-total');
 
@@ -45,49 +39,70 @@ function saveStoredClicks(clicks) {
   }
 }
 
-function renderClickCounts(clicks) {
-  let total = 0;
+function renderStats(visits, products, totalProductOpens) {
+  if (typeof visits === 'number' && visitCountEl) {
+    visitCountEl.textContent = visits.toLocaleString();
+  }
+
+  let computedTotal = 0;
   document.querySelectorAll('[data-click-count]').forEach((badge) => {
     const id = badge.dataset.clickCount;
-    const count = clicks[id] || 0;
-    total += count;
-    badge.textContent = `${count} ${count === 1 ? 'open' : 'opens'}`;
+    const count = Number((products && products[id]) || 0);
+    computedTotal += count;
+    badge.textContent = `${count.toLocaleString()} ${count === 1 ? 'open' : 'opens'}`;
   });
+
   if (totalClicksEl) {
-    totalClicksEl.textContent = total.toLocaleString();
+    const finalTotal = typeof totalProductOpens === 'number' ? totalProductOpens : computedTotal;
+    totalClicksEl.textContent = finalTotal.toLocaleString();
   }
 }
 
-async function syncProductClickCounts() {
-  const clicks = getStoredClicks();
-  renderClickCounts(clicks);
+async function trackSiteVisit() {
+  // Show cached/local values immediately while MongoDB responds
+  const cachedClicks = getStoredClicks();
+  let localExtra = 0;
+  try {
+    localExtra = parseInt(localStorage.getItem(VISIT_STORAGE_KEY) || '0', 10);
+  } catch {
+    // Ignore storage errors
+  }
+  renderStats(BASE_VISITS + localExtra, cachedClicks);
+
+  // Skip API call when viewing directly via file://
+  if (window.location.protocol === 'file:') {
+    try {
+      localStorage.setItem(VISIT_STORAGE_KEY, String(localExtra + 1));
+    } catch {
+      // Ignore storage errors
+    }
+    return;
+  }
 
   try {
-    const results = await Promise.all(
-      PRODUCT_IDS.map(async (id) => {
-        const res = await fetch(`https://api.counterapi.dev/v1/brewwithjo/click-${id}`);
-        if (!res.ok) return [id, clicks[id] || 0];
-        const data = await res.json();
-        return [id, typeof data.count === 'number' ? data.count : (clicks[id] || 0)];
-      })
-    );
-
-    const synced = {};
-    results.forEach(([id, count]) => {
-      synced[id] = Math.max(count, clicks[id] || 0);
+    const res = await fetch('/api/stats', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: 'visit' })
     });
-    saveStoredClicks(synced);
-    renderClickCounts(synced);
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.products) {
+        saveStoredClicks(data.products);
+      }
+      renderStats(data.visits, data.products, data.totalProductOpens);
+    }
   } catch {
-    // Keep local counts when offline
+    // Keep local fallback when offline
   }
 }
 
 function recordProductInteraction(productId, productName) {
+  // Optimistic local update
   const clicks = getStoredClicks();
   clicks[productId] = (clicks[productId] || 0) + 1;
   saveStoredClicks(clicks);
-  renderClickCounts(clicks);
+  renderStats(undefined, clicks);
 
   // Send custom event to Vercel Web Analytics when deployed
   if (typeof window.va === 'function') {
@@ -97,51 +112,26 @@ function recordProductInteraction(productId, productName) {
     });
   }
 
-  // Increment per-product live counter and sync returned count
-  fetch(`https://api.counterapi.dev/v1/brewwithjo/click-${productId}/up`)
+  if (window.location.protocol === 'file:') {
+    return;
+  }
+
+  fetch('/api/stats', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ type: 'product_click', productId }),
+    keepalive: true
+  })
     .then((res) => (res.ok ? res.json() : null))
     .then((data) => {
-      if (data && typeof data.count === 'number') {
-        const latest = getStoredClicks();
-        latest[productId] = Math.max(data.count, latest[productId] || 0);
-        saveStoredClicks(latest);
-        renderClickCounts(latest);
+      if (data && data.products) {
+        saveStoredClicks(data.products);
+        renderStats(data.visits, data.products, data.totalProductOpens);
       }
     })
     .catch(() => {});
 }
 
-async function trackSiteVisit() {
-  // Always track local fallback visit count starting from BASE_VISITS (1,003)
-  let localExtra = 0;
-  try {
-    const prev = parseInt(localStorage.getItem(VISIT_STORAGE_KEY) || '0', 10);
-    localExtra = prev;
-    localStorage.setItem(VISIT_STORAGE_KEY, String(prev + 1));
-  } catch {
-    // Ignore storage errors
-  }
-
-  if (visitCountEl) {
-    visitCountEl.textContent = (BASE_VISITS + localExtra).toLocaleString();
-  }
-
-  // Fetch global visit counter across all visitors and add to BASE_VISITS
-  try {
-    const res = await fetch('https://api.counterapi.dev/v1/brewwithjo/visits-v2/up');
-    if (res.ok) {
-      const data = await res.json();
-      if (typeof data.count === 'number' && visitCountEl) {
-        const displayVisits = BASE_VISITS + Math.max(0, data.count - 1);
-        visitCountEl.textContent = displayVisits.toLocaleString();
-      }
-    }
-  } catch {
-    // Keep local visit count on offline/blocked network
-  }
-}
-
-syncProductClickCounts();
 trackSiteVisit();
 
 document.querySelectorAll('.track-product-link').forEach((link) => {
